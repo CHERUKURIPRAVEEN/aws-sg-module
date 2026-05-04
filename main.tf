@@ -4,13 +4,6 @@
 */
 #-------------------------------------------------Security Group Module-------------------------------------------------#
 
-# modules/security-group/main.tf
-
-/*
-* AWS Security Group Module
-* Managed by Praveen Cherukuri
-*/
-
 data "aws_vpc" "this" {
   filter {
     name   = "tag:Name"
