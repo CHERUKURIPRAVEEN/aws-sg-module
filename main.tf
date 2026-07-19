@@ -12,13 +12,13 @@ data "aws_vpc" "this" {
 }
 
 resource "aws_security_group" "this" {
-  name        = upper("${var.environment}-${var.project}-${data.aws_vpc.this.tags["Name"]}-${var.application}-SG")
+  name        = upper("${var.environment}-${var.environment_code}-${var.application_code}-${data.aws_vpc.this.tags["Name"]}-SG")
   description = var.description
   vpc_id      = data.aws_vpc.this.id
 
   tags = merge(
     {
-      Name = upper("${var.environment}-${var.project}-${data.aws_vpc.this.tags["Name"]}-${var.application}-SG")
+      Name = upper("${var.environment}-${var.environment_code}-${var.application_code}-${data.aws_vpc.this.tags["Name"]}-SG")
     },
     local.tags,
     var.tags
@@ -54,6 +54,8 @@ resource "aws_vpc_security_group_egress_rule" "this" {
 locals {
   tags = {
     application       = var.application
+    application_code  = var.application_code
+    environment_code  = var.environment_code
     environment       = var.environment
     project           = var.project
     owner             = var.owner

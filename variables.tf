@@ -33,6 +33,27 @@ variable "environment" {
   }
 }
 
+variable "application_code" {
+  description = "Application code for the EC2 instance. Minimum of 8 characters."
+  type        = string
+
+  validation {
+    condition     = length(var.application_code) > 3
+    error_message = "application code should be minimum of 4 characters"
+  }
+}
+
+variable "environment_code" {
+  description = "Environment code for the EC2 instance. Possible values: 'Dev','Qa','Stage','PreProd','Production'"
+  type        = string
+  default     = "Dev"
+
+  validation {
+    condition     = length(var.environment_code) > 2
+    error_message = "Environment code should be 'A1','S1','S2','SX','P1','P2','PX','PR','PD'"
+  }
+}
+
 variable "project" {
   description = "Project for which EC2 instance is being created"
   type        = string
