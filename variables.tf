@@ -8,7 +8,7 @@ variable "tags" {
   description = "default tags"
   type        = map(string)
   default = {
-    "Createdby" = "Terraform"
+    "env" = "np"
   }
 }
 
@@ -17,13 +17,13 @@ variable "application" {
   type        = string
 
   validation {
-    condition     = length(var.application) > 7
-    error_message = "application value should be minimum of 8 characters"
+    condition     = length(var.application) <= 7
+    error_message = "application value should be maximum of 7 characters"
   }
 }
 
 variable "environment" {
-  description = "Environment of the EC2 instance. Possible values: 'Dev','Qa','Stage','PreProd','Production'"
+  description = "Environment"
   type        = string
   default     = "Dev"
 
@@ -34,22 +34,22 @@ variable "environment" {
 }
 
 variable "application_code" {
-  description = "Application code for the EC2 instance. Minimum of 8 characters."
+  description = "Application Code"
   type        = string
 
   validation {
-    condition     = length(var.application_code) > 3
-    error_message = "application code should be minimum of 4 characters"
+    condition     = length(var.application_code) <= 3
+    error_message = "application code should be maximum of 3 characters"
   }
 }
 
 variable "environment_code" {
   description = "Environment code for the EC2 instance. Possible values: 'Dev','Qa','Stage','PreProd','Production'"
   type        = string
-  default     = "Dev"
+  default     = "A1"
 
   validation {
-    condition     = length(var.environment_code) > 2
+    condition     = length(var.environment_code) == 2
     error_message = "Environment code should be 'A1','S1','S2','SX','P1','P2','PX','PR','PD'"
   }
 }
@@ -60,8 +60,8 @@ variable "project" {
   default     = ""
 
   validation {
-    condition     = length(var.project) > 7 || var.project == ""
-    error_message = "Project value should be minimum of 8 characters or empty"
+    condition     = length(var.project) <= 7 || var.project == ""
+    error_message = "Project value should be maximum of 7 characters or empty"
   }
 }
 
@@ -105,10 +105,6 @@ variable "required_vpc_name" {
     error_message = "required_vpc_name cannot be empty."
   }
 
-  validation {
-    condition     = contains(["MANAGEMENT_VPC", "DEV_VPC", "STAGE_VPC", "PREPROD_VPC", "PRODUCTION_VPC"], var.required_vpc_name)
-    error_message = "VPC name should be one of the allowed values."
-  }
 }
 
 variable "security_groups" {
