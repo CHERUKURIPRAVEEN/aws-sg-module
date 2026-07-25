@@ -1,9 +1,3 @@
-variable "region" {
-  description = "region details"
-  type        = string
-  default     = "us-east-1"
-}
-
 variable "tags" {
   description = "default tags"
   type        = map(string)
@@ -88,11 +82,6 @@ variable "app_owner" {
 variable "description" {
   description = "Description for which SG is being created"
   type        = string
-}
-
-variable "availability_zone" {
-  type    = string
-  default = "us-east-1a"
 }
 
 variable "required_vpc_name" {
