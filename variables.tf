@@ -96,12 +96,6 @@ variable "required_vpc_name" {
 
 }
 
-variable "security_groups" {
-  description = "Security Group to be included on the EC2 instance."
-  type        = list(any)
-  default     = []
-}
-
 variable "ingress_rules" {
   description = "List of ingress rules"
   type = list(object({
