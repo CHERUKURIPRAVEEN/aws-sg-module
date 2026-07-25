@@ -45,10 +45,12 @@ resource "aws_vpc_security_group_egress_rule" "this" {
 
   security_group_id = aws_security_group.this.id
   ip_protocol       = each.value.protocol
-  from_port         = each.value.from_port
-  to_port           = each.value.to_port
-  cidr_ipv4         = try(each.value.cidr_ipv4, null)
-  description       = try(each.value.description, null)
+
+  from_port = each.value.protocol == "-1" ? null : each.value.from_port
+  to_port   = each.value.protocol == "-1" ? null : each.value.to_port
+
+  cidr_ipv4   = try(each.value.cidr_ipv4, null)
+  description = try(each.value.description, null)
 }
 
 locals {
