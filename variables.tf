@@ -1,3 +1,9 @@
+variable "region" {
+  description = "region details"
+  type        = string
+  default     = "us-east-1"
+}
+
 variable "tags" {
   description = "default tags"
   type        = map(string)
