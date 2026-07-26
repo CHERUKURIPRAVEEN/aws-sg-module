@@ -1,8 +1,6 @@
 #------------------------------------------ Global Variables --------------------------------------------------------#
-project_name = "VT"
 application  = "vt-app"
 project      = "VT"
-backup       = "NonProd"
 owner        = "praveen.cherukuri@veen.com"
 app_owner    = "praveen.cherukuri@veen.com"
 description  = "This is a test EC2 instance created by Terraform module"
