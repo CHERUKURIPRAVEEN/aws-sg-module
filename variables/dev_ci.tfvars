@@ -1,9 +1,9 @@
 #------------------------------------------ Global Variables --------------------------------------------------------#
-application  = "vt-app"
-project      = "VT"
-owner        = "praveen.cherukuri@veen.com"
-app_owner    = "praveen.cherukuri@veen.com"
-description  = "This is a test EC2 instance created by Terraform module"
+application = "vt-app"
+project     = "VT"
+owner       = "praveen.cherukuri@veen.com"
+app_owner   = "praveen.cherukuri@veen.com"
+description = "This is a test EC2 instance created by Terraform module"
 
 environment_code = "A1"
 application_code = "TA"
