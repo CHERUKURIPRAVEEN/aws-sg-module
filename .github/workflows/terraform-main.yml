@@ -1,5 +1,5 @@
 name: Terraform Module Pipeline
-run-name: CI/CD Pipeline for Terraform Module
+run-name: CI Pipeline for Terraform Module
 permissions:
   contents: write
 
@@ -7,14 +7,6 @@ on:
   push:
     branches:
       - master
-  
-  # pull_request:
-  #   branches:
-  #     - master
-  #   types:
-  #     - opened
-  #     - synchronize
-  #     - reopened
     
 env:
  TF_LOG: INFO
