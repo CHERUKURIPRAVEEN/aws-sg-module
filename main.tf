@@ -3,6 +3,19 @@
 * Managed by Praveen Cherukuri
 */
 #-------------------------------------------------Security Group Module-------------------------------------------------#
+locals {
+  # local to create a map of tags to be applied to EC2 instance by merging the default tags with the user provided tags
+  mandatory_tags = ({
+    application      = var.application
+    application_code = var.application_code
+    environment      = var.environment
+    environment_code = var.environment_code
+    project          = var.project
+    owner            = var.owner
+    app_owner        = var.app_owner
+    description      = var.description
+  })
+}
 
 data "aws_vpc" "this" {
   filter {
@@ -17,11 +30,14 @@ resource "aws_security_group" "this" {
   vpc_id      = data.aws_vpc.this.id
 
   tags = merge(
+    var.tags,
+    local.mandatory_tags,
     {
       Name = upper("${var.environment}-${var.environment_code}-${var.application_code}-${data.aws_vpc.this.tags["Name"]}-SG")
     },
-    local.tags,
-    var.tags
+    {
+      attached_vpc_name = data.aws_vpc.this.tags["Name"]
+    }
   )
 }
 
@@ -51,18 +67,4 @@ resource "aws_vpc_security_group_egress_rule" "this" {
 
   cidr_ipv4   = try(each.value.cidr_ipv4, null)
   description = try(each.value.description, null)
-}
-
-locals {
-  tags = {
-    application       = var.application
-    application_code  = var.application_code
-    environment_code  = var.environment_code
-    environment       = var.environment
-    project           = var.project
-    owner             = var.owner
-    app_owner         = var.app_owner
-    description       = var.description
-    attached_vpc_name = data.aws_vpc.this.tags["Name"]
-  }
 }
