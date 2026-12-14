@@ -86,8 +86,13 @@ variable "app_owner" {
 }
 
 variable "description" {
-  description = "Description for which SG is being created"
+  description = "Description for which the security group is being created."
   type        = string
+
+  validation {
+    condition     = length(trimspace(var.description)) >= 10
+    error_message = "Description must contain at least 10 characters."
+  }
 }
 
 variable "required_vpc_name" {
